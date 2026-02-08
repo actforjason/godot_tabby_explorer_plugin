@@ -83,6 +83,7 @@ var dfs_handle_popup_id_press:bool = false
 
 signal pref_updated
 signal saved_tab_selections_updated
+signal request_tab_rename(new_name:String)
 
 func _ready():
 	focus_entered.connect(_on_focus_entered)
@@ -338,6 +339,7 @@ func _on_pin_btn_pressed():
 	
 	if _tab_pref.pinned_path.is_empty():
 		_tab_pref.pinned_path = get_selected_item().get_path()
+		request_tab_rename.emit(get_selected_item().get_name())
 	else:
 		_tab_pref.pinned_path = ""
 	_notify_pref_updated()
