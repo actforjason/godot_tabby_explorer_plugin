@@ -343,6 +343,10 @@ func _create_tab(p_tab_pref:SubFSTabContentPref)->SubFSTabContent:
 	tab_content.pref_updated.connect(_on_tab_content_pref_updated)
 	tab_content.saved_tab_selections_updated.connect(_on_saved_tab_selections_updated)
 	
+	tab_content.request_tab_rename.connect(func(new_name:String):
+		_on_tab_rename(new_name)
+	)
+	
 	_tab_bar.current_tab = new_tab_index
 	_tab_container.current_tab = new_tab_index
 
